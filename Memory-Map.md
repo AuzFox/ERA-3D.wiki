@@ -19,7 +19,6 @@ SYSTEM MEMORY:
     pattern data    (80KiB         )                         (256 * 64 * 5 bytes (note, vol, instr, fx, arg))
     instrument data (6KiB + 256B   )                         (256 * 25 bytes (flags, sample start (24bit), sample end(24bit), sustain start (24bit), sustain end(24bit), attack, decay, sustain, release, name))
     groove data     (1KiB          )                         (16 * 64 bytes)
-    unused          (???KiB + ???B )                         (unused)
   GLOBALS           (256KiB        ) 0x01740000 - 0x0177FFFF (vm global variables (65536 vm words))
   LOCALS            (256KiB        ) 0x01780000 - 0x017BFFFF (vm local variables (65536 vm words))
   ARGS              (256KiB        ) 0x017C0000 - 0x017FFFFF (vm function arguments (65536 vm words))
