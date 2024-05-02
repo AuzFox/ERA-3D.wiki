@@ -253,6 +253,14 @@ The `sizeof` operator will return the size of a given type in bytes.
 int size = sizeof(int); // size = 4
 ```
 
+`null` is a special constant that represents an invalid memory address. Unlike C's `NULL`, it is not equal to the integer value 0.
+
+Assign a pointer to `null` to signify that it does not currently point to a valid address.
+
+```C
+void* p = null;
+```
+
 ### Structs
 
 Structs are compound data types that are made up of other smaller types. They are useful for representing complex objects with many attributes.
@@ -319,6 +327,8 @@ void(int, float) func_ptr = my_function;
 ```
 
 Function pointers do not support pointer arithmetic, and can only be cast to `void*`.
+
+Function pointers can be assigned `null`.
 
 ## Type Casting
 
