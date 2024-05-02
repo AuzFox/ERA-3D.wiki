@@ -4,7 +4,7 @@
 # Table of Contents
 
 - Introduction
-- ERA-C Syntax
+- [ERA-C Syntax](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#era-c-syntax)
   - Variables
   - Primitive Types
     - `int`
@@ -334,6 +334,28 @@ Function pointers do not support pointer arithmetic, and can only be cast to `vo
 Function pointers can be assigned `null`.
 
 ## Type Casting
+
+Type casting in ERA-C works much like C. To cast an expression to another type, use the pattern `( <type> ) <expression>`.
+
+```C
+float f = 2.5;
+int i = (int)f; // cast the float value of f to an int
+```
+
+`float` to `int` casting discards the fractional component of the `float`. (The value is truncated)
+
+In the above example, `i` would have the value 2 after the cast.
+
+The following table lists all accepted casts:
+
+Original Type | Target Type | Result
+-|-|-
+`int` | `float` | `float` equal to the original integer value.
+`int` | Non-function pointer | Pointer with address equal to the original integer value.
+`float` | `int` | `int` containing the truncated integer value of the `float`.
+Non-function pointer | `int` | `int` containing the address of the original pointer value.
+Function pointer | `void*` | `void*` containing the address of the original function pointer value.
+`void*` | Function pointer | Function pointer containing the address of the original void pointer value.
 
 ## Enums
 
