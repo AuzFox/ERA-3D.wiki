@@ -3,39 +3,39 @@
 
 # Table of Contents
 
-- Introduction
+- [Introduction](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#introduction)
 - [ERA-C Syntax](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#era-c-syntax)
-  - Variables
-  - Primitive Types
-    - `int`
-    - `float`
-    - `vec2`
-    - `vec3`
-    - `string`
-    - Arrays
-    - Pointers
-    - Structs
-    - Function Pointers
-  - Type Casting
-  - Enums
-  - Operators
-  - Control Flow
-  - Loops
-  - Functions
-    - Vararg Functions
-  - Hook Functions
-    - `init()`
-    - `update()`
-    - `draw()`
-- Built-in Structs
-  - `matrix`
-  - `vertex`
-  - Collision Objects
-    - `colsphere`
-    - `colaabb`
-    - `colcylinder`
-    - `coltriangle`
-- Differences From C
+  - [Variables](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#variables)
+  - [Primitive Types](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#primitive-types)
+    - [`int`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#int)
+    - [`float`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#float)
+    - [`vec2`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vec2)
+    - [`vec3`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vec3)
+    - [`string`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#string)
+    - [Arrays](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#arrays)
+    - [Pointers](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#pointers)
+    - [Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#structs)
+    - [Function Pointers](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#function-pointers)
+  - [Type Casting](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#type-casting)
+  - [Enums](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#enums)
+  - [Operators](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#operators)
+  - [Control Flow](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#control-flow)
+  - [Loops](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#loops)
+  - [Functions](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#functions)
+    - [Vararg Functions](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vararg-functions)
+  - [Hook Functions](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#hook-functions)
+    - [`init`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#init)
+    - [`update`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#update)
+    - [`draw`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#draw)
+- [Built-in Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#)
+  - [`matrix`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#matrix)
+  - [`vertex`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vertex)
+  - [Collision Objects](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#collision-objects)
+    - [`colsphere`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colsphere)
+    - [`colaabb`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colaabb)
+    - [`colcylinder`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colcylinder)
+    - [`coltriangle`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#coltriangle)
+- [Differences From C](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#differences-from-c)
 
 # Introduction
 
@@ -250,7 +250,7 @@ int* p = 0;
 p = p + 1; // p now points to the next int in memory
 ```
 
-The `sizeof` operator will return the size of a given type in bytes.
+The `sizeof()` operator will return the size of a given type in bytes.
 
 ```C
 int size = sizeof(int); // size = 4
@@ -359,6 +359,23 @@ Function pointer | `void*` | `void*` containing the address of the original func
 
 ## Enums
 
+Enums are lists of compile-time constants used to represent numerical values.
+
+```C
+// declaring an enum
+enum {
+  VALUE_A = 0, // enum entries can be assigned direct values
+  VALUE_B, // when no value is given, an entry is assigned a value that is 1 higher than the previous entry
+  VALUE_C
+};
+
+// using the enum entries
+int x = VALUE_C; // x = 2
+```
+
+> [!NOTE]
+> Enums must be declared outside of any function, and before their members are used in an expression.
+
 ## Operators
 
 ERA-C has the following operators:
@@ -370,4 +387,257 @@ Operator | Description
 `*` | Multiplication
 `/` | Division
 `%` | Modulus
-`~` | Bitwise Not (Unary)
+`!` | Logical Not (Unary)
+`&&` | Logical And
+`\|\|` | Logical Or
+`==` | Equal-to Comparision
+`!=` | Not-Equal-to Comparision
+`<` | Less-Than Comparision
+`>` | Greater-Than Comparision
+`<=` | Less-Than-or-Equal-to Comparision
+`>=` | Greater-Than-or-Equal-to Comparision
+`~` | Bitwise NOT (Unary)
+`&` | Bitwise AND
+`\|` | Bitwise OR
+`^` | Bitwise XOR
+`<<` | Bitwise Left Shift
+`>>` | Bitwise Logical Right Shift
+`>>>` | Bitwise Arithmetic Right Shift
+`.` | Struct Member Access
+`->` | Struct Member Access (Pointer)
+`sizeof()` | Type Size (in bytes)
+
+## Control Flow
+
+`if` statements work just like in C.
+
+```C
+int x = 1;
+
+if (x == 1) {
+  // do something...
+}
+else if (x == 2) {
+  // do something else...
+}
+else {
+  // no previous conditions were true
+}
+```
+
+`int` values can be used as conditions. A value of 0 is `false`, all non-zero values are `true`.
+
+Pointers and function pointers can be used as the `if` statement condition to check if they point to valid addresses.
+
+```
+void* p = null;
+
+if (p) {
+  // p points to a valid address
+}
+else {
+  // p is not valid
+}
+```
+
+> [!NOTE]
+> The expression `my_pointer == null` will only be true if `my_pointer` contains exactly the value `null`.
+
+## Loops
+
+ERA-C supports `for` and `while` loops with the same syntax as C.
+
+```C
+for (int i = 0; i < 10; i = i + 1) {
+  // do something...
+}
+```
+```C
+while (a == b) {
+  // do something...
+}
+```
+
+The `break` keyword will end the current loop immediately.
+
+```C
+for (int i = 0; i < 10; i = i + 1) {
+  if (i == 5) {
+    break; // exit the loop body
+  }
+  
+  // do something with i...
+}
+```
+
+The `continue` keyword will skip to the next loop iteration.
+
+```C
+for (int i = 0; i < 10; i = i + 1) {
+  if (i == 5) {
+    continue; // the rest of the loop body is skipped, and the loop starts again after incrementing i
+  }
+  
+  // do something with i...
+}
+```
+
+## Functions
+
+Functions in ERA-C follow mostly the same syntax as C.
+
+```C
+// declaring a function
+void my_function(int a, float b) {
+   // do something...
+}
+
+// calling the function
+my_function(1, 2.0);
+```
+
+The `return` keyword returns a value from a function.
+
+```C
+int add(int a, int b) {
+   return a + b;
+}
+```
+
+> [!NOTE]
+> Unlike C, a function that lists no arguments is a function that accepts no arguments.
+>
+> The C style `void my_function(void)` will not compile in ERA-C.
+
+### Vararg Functions
+
+Functions that accept a variable number of arguments are called "vararg" or "variadic" functions.
+
+The special vararg type (`...`) is used to indicate that a function is variadic.
+
+The vararg type must come after all other non-optional arguments.
+
+```C
+// declaring a variadic function
+void my_function(int a, float b, ...) {
+  // do something...
+}
+
+// calling the function
+my_function(1, 2.0, 3, 4, 5);
+```
+
+To access vararg arguments, use the `vargc()` and `vargv()` API functions.
+
+`vargc()` takes no arguments and returns the remaining number of bytes available in the varargs list.
+
+```C
+if (vargc() >= 4) {
+  // there are at least 4 bytes of vararg data left.
+}
+```
+
+`vargv()` returns a `void*` pointing to the current vararg argument, and accepts a size in bytes as an argument.
+
+The size given to `vargv()` is the offset to give the vararg pointer in order to move past the current argument.
+
+It is recommended to use `sizeof()` to get argument size.
+
+```C
+int sum(...) {
+  int result = 0;
+  while (vargc() >= sizeof(int)) {
+    int* arg_pointer = (int*) vargv(sizeof(int));
+    result = result + *arg_pointer;
+  }
+  return result;
+}
+
+// calling sum()
+int value = sum(1, 2, 3, 4, 5); // value = 15
+```
+
+The above snippet is an example of a simple sum function that adds a variable number of integers.
+
+## Hook Functions
+
+ERA-3D recognizes special "hook" functions declared in a ERA-C program and will call them at certain times.
+
+At least one hook function must be declared in order for a cart to run.
+
+### `init`
+
+if a function is declared with the signature `void init()`, it will be called once when a cart is ran.
+
+Use this function to initialize game state.
+
+```C
+void init() {
+  // initialize state here...
+}
+```
+
+### `update`
+
+if a function is declared with the signature `void update(float delta_time)`, it will be called once every frame.
+
+Use this function to update game state. (check inputs, move objects, etc.)
+
+`delta_time` will be passed to the function automatically, and will contain the amount of time (in seconds) since the last frame.
+
+```C
+void update(float delta_time) {
+  // update state here...
+}
+```
+
+> [!NOTE]
+> The `delta_time` argument for `update()` can be given any other name, but it must be a `float`.
+
+### `draw`
+
+if a function is declared with the signature `void draw()`, it will be called once every frame after the call to `update()`.
+
+Use this function to configure rendering settings and to render graphics to the screen.
+
+```C
+void draw() {
+  // render graphics here...
+}
+```
+
+# Built-in Structs
+
+TODO
+
+## `matrix`
+
+TODO
+
+## `vertex`
+
+TODO
+
+## Collision Objects
+
+TODO
+
+### `colsphere`
+
+TODO
+
+### `colaabb`
+
+TODO
+
+### `colcylinder`
+
+TODO
+
+### `coltriangle`
+
+TODO
+
+# Differences From C
+
+TODO
