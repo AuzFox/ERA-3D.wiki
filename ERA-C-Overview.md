@@ -242,6 +242,9 @@ Adding a value of 1 to a pointer will increase its address by the size of the da
 
 For example, adding 1 to a `int*` will increase its address by 4, since `int`s are 4 bytes in size.
 
+> [!NOTE]
+> Void pointers do not support pointer arithmetic.
+
 ```C
 int* p = 0;
 p = p + 1; // p now points to the next int in memory
