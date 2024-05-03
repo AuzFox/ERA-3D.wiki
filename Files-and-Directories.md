@@ -34,7 +34,7 @@ Setting | Accepted Values | Default Value | Description
 
 The following table lists the possible values for the `log_level` setting.
 
-Levels are ranked, with each level filtering all events of lower level value.
+Levels are ranked, with each level filtering out all events of lower level value.
 
 Level | Description
 -|-
@@ -44,5 +44,5 @@ Level | Description
 3 | Log info events and higher
 4 | Log warning events and higher
 5 | Log error events and higher
-6 | Log fatal error events and higher
+6 | Log fatal error events
 7 | Disable event logging
