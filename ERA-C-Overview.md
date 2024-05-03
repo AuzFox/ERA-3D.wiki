@@ -776,4 +776,4 @@ Pointer <-> Integer conversion is not generally recommended | Pointer <-> `int` 
 `NULL` == 0 | `null` != 0
 `void foo()` accepts any number of arguments | `void foo()` does not accept any arguments
 `void foo(void)` does not accept any arguments | `void foo(void)` is a compile error
-`void main()` is the program starting point | Hook functions `init()`, `update()`, and `draw()` are called periodically
+`main()` is the program starting point | Hook functions `init()`, `update()`, and `draw()` are called periodically
