@@ -764,4 +764,16 @@ TODO
 
 # Differences From C
 
-TODO
+The following table lists the main differences between C and ERA-C semantics.
+
+C | ERA-C
+-|-
+Multi-line comments cannot be nested | Multi-line comments can be nested
+Multiple integer and floating-point types of various sizes | Only `int` and `float`, both 32-bit (4 bytes)
+Leading zeros indicate octal format | Leading zeros do not indicate octal format, and are ignored
+Pointer <-> Integer conversion is not generally recommended | Pointer <-> `int` is 100% legal
+`NULL` | `null`
+`NULL` == 0 | `null` != 0
+`void foo()` accepts any number of arguments | `void foo()` does not accept any arguments
+`void foo(void)` does not accept any arguments | `void foo(void)` is a compile error
+`void main()` is the program starting point | Hook functions `init()`, `update()`, and `draw()` are called periodically
