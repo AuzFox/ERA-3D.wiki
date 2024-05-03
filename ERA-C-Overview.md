@@ -5,13 +5,18 @@
 
 - [Introduction](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#introduction)
 - [ERA-C Syntax](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#era-c-syntax)
+  - [Comments](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#comments)
   - [Variables](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#variables)
   - [Primitive Types](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#primitive-types)
     - [`int`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#int)
+      - [`int` Operations](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#int-operations)
     - [`float`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#float)
+      - [`float` Operations](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#float-operations)
     - [`vec2`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vec2)
     - [`vec3`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vec3)
+    - [Vector Operations](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vector-operations)
     - [`string`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#string)
+      - [`string` Operations](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#string-operations)
     - [Arrays](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#arrays)
     - [Pointers](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#pointers)
     - [Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#structs)
@@ -47,6 +52,32 @@ ERA-3D games are programmed in a scripting language called ERA-C. ERA-C is simil
 If you are already familiar with C, see the Differences From C section.
 
 # ERA-C Syntax
+
+## Comments
+
+Comments in ERA-C follow the same syntax as C/C++.
+
+```C
+// single-line comment
+int a = 32; // another comment
+/*
+multi
+line
+comment
+*/
+```
+
+Multi-line comments do support nesting. (Though GitHub's syntax highlighting does not.)
+
+```C
+/*
+  this is a comment
+  /*
+    this is a nested comment
+  */
+  this is still a comment
+*/
+```
 
 ## Variables
 
@@ -96,6 +127,46 @@ int big_number = 12_345_678;
 int letter_e = 'E';
 ```
 
+#### `int` Operations
+
+`int`s support various arithmetic operations, as well as bitwise and logical ones.
+
+`+`, `-`, `*`, `/`, and `%` are the addition, subtraction, multiplication, division, and modulus operators. They follow the same precedence rules as C.
+
+```C
+int a = 2 + 2;
+int b = 5 - 3;
+int c = 9 * 100;
+int d = 10 / 2;
+int e = 10 % 5;
+```
+
+> [!NOTE]
+> Dividing `int` values does not result in a fractional value, the fractional component is discarded instead.
+>
+> `5 / 2` returns 2, not 2.5.
+
+ERA-C also supports bitwise operations for integers.
+
+```C
+int a = ~0b00001111; // bitwise NOT: a = 0b11110000
+int b = 0b10101010 | 0b01010101; // bitwise OR: b = 0b11111111
+int c = 0b10101111 & 0b00111100; // bitwise AND: c = 0b00101100
+int d = 0b11001100 ^ 0b10101010; // bitwise XOR: d = 0b01100110
+int e = 0b00001111 << 2; // bitwise left shift: e = 0b00111100
+int f = 0b11110000 >> 4; // bitwise right shift (logical): f = 0b00001111
+int g = 0b10000000 >>> 4; // bitwise right shift (arithmetic): f = 0b11111000
+```
+
+The logical and comparison operators return an integer value, so their result can be stored in an `int`.
+
+If the comparison is true, a value of 1 is returned. Otherwise, 0 is returned.
+
+```C
+int a = 1 < 2; // a = 1 (true)
+int b = 1 == 2; // b = 0 (false)
+```
+
 ### `float`
 
 `float`s are 32-bit floating point values, meaning they are numbers with a fractional component.
@@ -103,6 +174,10 @@ int letter_e = 'E';
 ```C
 float my_float = 2.5;
 ```
+
+#### `float` Operations
+
+`floats` support the `+`, `-`, `*`, `/`, and `%` operators, as well as the comparison operators.
 
 ### `vec2`
 
@@ -117,6 +192,12 @@ v.x = 9.0; // assigning a new x value
 v.y = 0.25; // assigning a new y value
 ```
 
+Use the `vec2Zero()` function to create a `vec2` with the value (x=0.0, y=0.0)
+
+```C
+vec2 v = vec2Zero();
+```
+
 ### `vec3`
 
 `vec3` represents a 3D vector with `x`, `y`, and `z` components.
@@ -129,6 +210,43 @@ vec3 v = (vec3){1.0, 2.0, 3.0}; // 3D vector with the value (x=1.0, y=2.0, z=3.0
 v.x = 7.5; // assigning a new x value
 v.y = 0.75; // assigning a new y value
 v.z = 4.9; // assigning a new z value
+```
+
+Use the `vec3Zero()` function to create a `vec3` with the value (x=0.0, y=0.0, z=0.0)
+
+```C
+vec3 v = vec3Zero();
+```
+
+### Vector Operations
+
+Both `vec2` and `vec3` support addition, subtraction, multiplication, and division.
+
+Vector types cannot be mixed in vector arithmetic, only vectors of the same dimensions can be added, subtracted, etc.
+
+During a arithmetic operation, the individual members of the vector are operated on. For example, when adding two `vec2` values, the result will be `(vec2){a.x + b.x, a.y + b.y}`. The same pattern applies to all arithmetic operators.
+
+```C
+vec2 v2 = (vec2){1.1, 2.2} + (vec2){3.3, 4.4}; // v2 = (vec2){4.4, 6.6}
+vec3 v3 = (vec3){1.1, 2.2, 3.3} + (vec2){4.4, 5.5, 6.6}; // v3 = (vec3){5.5, 7.7, 9.9}
+```
+
+Vectors can also be multiplied and divided by `int` and `float` values. This will return a vector with each member having been multiplied/divided by the `int`/`float` value.
+
+```C
+vec3 a = (vec3){1.1, 2.2, 3.3} * 2; // a = (vec3){2.2, 4.4, 6.6}
+vec2 b = (vec2){5.0, 10.0} / 2.5; // b = (vec2){2.0, 4.0}
+```
+
+Vectors support all comparison operators, and can only be compared with their same type.
+
+Comparing vectors compares each member pair, and the comparison is only true if all pairs satisfy the comparison.
+
+```C
+vec2 a = (vec2){10.0, 20.0};
+vec2 b = (vec2){1.0, 2.0};
+
+int result = a < b; result = 1 (true), as a.x < b.x and a.y < b.y
 ```
 
 ### `string`
@@ -159,6 +277,12 @@ struct string {
   void* data;
 };
 ```
+
+#### `string` Operations
+
+Strings support the `==` and `!=` operators. Two strings are considered equal if the following conditions are met:
+1. both strings are the same length
+2. both strings point to the same address or the characters in both strings match
 
 ### Arrays
 
