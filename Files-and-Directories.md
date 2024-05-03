@@ -27,10 +27,10 @@ The following table lists all available configuration settings.
 
 Setting | Accepted Values | Default Value | Description
 -|-|-|-
-`log_level` | 0-7 | 7 | raylib event log filter level (see Log Levels table below)
-`vsync` | `true`/`false` | true | vsync enable flag
-`highdpi` | `true`/`false` | true | highdpi enable flag
-`draw_fps` | `true`/`false` | false | debug FPS counter display flag
+`log_level` | 0-7 | 7 | Raylib event log filter level (see Log Levels table below)
+`vsync` | `true`/`false` | `true` | VSYNC enable flag
+`highdpi` | `true`/`false` | `true` | HIGHDPI enable flag
+`draw_fps` | `true`/`false` | `false` | Debug FPS counter display flag
 
 The following table lists the possible values for the `log_level` setting.
 
