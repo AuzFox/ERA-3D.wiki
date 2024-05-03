@@ -26,7 +26,7 @@ Inside the `era-3d` directory are the following items:
 The following table lists all available configuration settings.
 
 Setting | Accepted Values | Default Value | Description
--|-|-
+-|-|-|-
 `log_level` | 0-7 | 7 | raylib event log filter level (see Log Levels table below)
 `vsync` | `true`/`false` | true | vsync enable flag
 `highdpi` | `true`/`false` | true | highdpi enable flag
