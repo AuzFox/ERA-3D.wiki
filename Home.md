@@ -4,4 +4,4 @@ For a tutorial on the ERA-C scripting language, see the [ERA-C Overview](https:/
 
 For a map of ERA-3D's virtual memory, see the [Memory Map](https://github.com/AuzFox/ERA-3D/wiki/Memory-Map) page.
 
-For information about ERA-3D's system directories and configuration file, see the [Files and Directories](https://github.com/AuzFox/ERA-3D/wiki/Files-and-Directories) page.
+For information about ERA-3D's system directories and configuration file, see the [Directories and Configuration](https://github.com/AuzFox/ERA-3D/wiki/Directories-and-Configuration) page.
