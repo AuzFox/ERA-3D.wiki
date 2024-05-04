@@ -438,8 +438,8 @@ Mystruct instance = (Mystruct){1, 2.5, 3}; // create a MyStruct instance with th
 If a struct initializer's member value list is left empty, all struct members will be initialized to zero.
 
 ```C
-vec3 v1 = vec3(); // v1 = (0.0, 0.0, 0.0)
-vec3 v2 = (vec3){}; // v2 = (0.0, 0.0, 0.0)
+MyStruct instance = MyStruct(); // instance = (0, 0.0, 0)
+vec3 v = vec3(); // v = (0.0, 0.0, 0.0)
 ```
 
 To access struct members, use the dot operator. (`.`)
@@ -813,8 +813,8 @@ ID | Collision Object Struct
 To check for collisions using these structs, use the `checkCollision()` API function.
 
 ```C
-colaabb box1 = aabb(vec3Zero(), 1.0, 0.5, 1.0);
-colaabb box2 = aabb(vec3Zero(), 0.5, 1.0, 0.5);
+colaabb box1 = aabb(vec3(), 1.0, 0.5, 1.0);
+colaabb box2 = aabb(vec3(), 0.5, 1.0, 0.5);
 
 if (checkCollision(&box1, &box2)) {
   // box1 and box2 are colliding!
@@ -833,12 +833,6 @@ struct colpoint {
 };
 ```
 
-Use the `point()` API function to create a `colpoint`.
-
-```C
-colpoint p = point(vec3Zero());
-```
-
 ### `colaabb`
 
 A `colaabb` represents an Axis Aligned Bounding Box, a 3D box that cannot be rotated.
@@ -853,12 +847,6 @@ struct colaabb {
 };
 ```
 
-Use the `aabb()` API function to create a `colaabb`.
-
-```C
-colaabb hitbox = aabb(vec3Zero(), 1.0, 2.0, 3.0);
-```
-
 ### `colsphere`
 
 A `colsphere` represents a 3D sphere.
@@ -869,12 +857,6 @@ struct colsphere {
   vec3 position;
   float radius;
 };
-```
-
-Use the `sphere()` API function to create a `colsphere`.
-
-```C
-colsphere ball = sphere(vec3Zero(), 2.0);
 ```
 
 ### `colcylinder`
@@ -890,12 +872,6 @@ struct colcylinder {
 };
 ```
 
-Use the `cylinder()` API function to create a `colcylinder`.
-
-```C
-colcylinder c = cylinder(vec3Zero(), 2.0, 1.0);
-```
-
 ### `coltriangle`
 
 A `coltriangle` represents a 3D triangle.
@@ -907,16 +883,6 @@ struct coltriangle {
   vec3 point2;
   vec3 point3;
 };
-```
-
-Use the `triangle()` API function to create a `coltriangle`.
-
-```C
-coltriangle tri = triangle(
-  vec3(0.0, 1.0, 0.0),
-  vec3(-1.0, -1.0, 0.0),
-  vec3(1.0, -1.0, 0.0)
-);
 ```
 
 # Differences From C
