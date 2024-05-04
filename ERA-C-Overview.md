@@ -782,7 +782,7 @@ struct vertex {
 > [!WARNING]
 > The physics system is very experimental and subject to change.
 > 
-> Currently collision detection is only implemented for `colaabb` vs `colaabb`.
+> Currently, collision detection is only implemented for `colaabb` vs `colaabb`.
 
 ERA-3D has built-in API functions for 3D collision detection. These API functions accept pointers to collision object structs to know what objects to test.
 
