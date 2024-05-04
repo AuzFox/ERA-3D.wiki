@@ -193,11 +193,16 @@ v.x = 9.0; // assigning a new x value
 v.y = 0.25; // assigning a new y value
 ```
 
-Use the `vec2Zero()` function to create a `vec2` with the value (x=0.0, y=0.0)
+The following table lists special functions used to construct `vec2`s with common values:
 
-```C
-vec2 v = vec2Zero();
-```
+Function | `vec2` Return Value
+-|-
+`vec2Zero()` | `{0.0, 0.0}`
+`vec2One()` | `{1.0, 1.0}`
+`vec2Up()` | `{0.0, -1.0}`
+`vec2Down()` | `{0.0, 1.0}`
+`vec2Left()` | `{-1.0, 0.0}`
+`vec2Right()` | `{1.0, 0.0}`
 
 ### `vec3`
 
@@ -213,11 +218,18 @@ v.y = 0.75; // assigning a new y value
 v.z = 4.9; // assigning a new z value
 ```
 
-Use the `vec3Zero()` function to create a `vec3` with the value (x=0.0, y=0.0, z=0.0)
+The following table lists special functions used to construct `vec3`s with common values:
 
-```C
-vec3 v = vec3Zero();
-```
+Function | `vec3` Return Value
+-|-
+`vec3Zero()` | `{0.0, 0.0, 0.0}`
+`vec3One()` | `{1.0, 1.0, 1.0}`
+`vec3Up()` | `{0.0, 1.0, 0.0}`
+`vec3Down()` | `{0.0, -1.0, 0.0}`
+`vec3Left()` | `{-1.0, 0.0, 0.0}`
+`vec3Right()` | `{1.0, 0.0, 0.0}`
+`vec3Forward()` | `{0.0, 0.0, -1.0}`
+`vec3Back()` | `{0.0, 0.0, 1.0}`
 
 ### Vector Operations
 
