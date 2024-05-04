@@ -1,6 +1,3 @@
-> [!WARNING]
-> This page is still under construction.
-
 # Table of Contents
 
 - [Introduction](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#introduction)
