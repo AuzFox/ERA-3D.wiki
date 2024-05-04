@@ -184,7 +184,7 @@ float my_float = 2.5;
 `x` and `y` both have the `float` data type.
 
 ```C
-vec2 v = (vec2){1.0, 2.0}; // 2D vector with the value (x=1.0, y=2.0)
+vec2 v = vec2(1.0, 2.0); // 2D vector with the value (x=1.0, y=2.0)
 
 v.x = 9.0; // assigning a new x value
 v.y = 0.25; // assigning a new y value
@@ -194,7 +194,7 @@ The following table lists special functions used to construct `vec2`s with commo
 
 Function | `vec2` Return Value
 -|-
-`vec2Zero()` | `{0.0, 0.0}`
+`vec2Zero()` | `{0.0, 0.0}` (equivalent to `vec2()` with no arguments)
 `vec2One()` | `{1.0, 1.0}`
 `vec2Up()` | `{0.0, -1.0}`
 `vec2Down()` | `{0.0, 1.0}`
@@ -208,7 +208,7 @@ Function | `vec2` Return Value
 `x`, `y`, and `z` all have the `float` data type.
 
 ```C
-vec3 v = (vec3){1.0, 2.0, 3.0}; // 3D vector with the value (x=1.0, y=2.0, z=3.0)
+vec3 v = vec3(1.0, 2.0, 3.0); // 3D vector with the value (x=1.0, y=2.0, z=3.0)
 
 v.x = 7.5; // assigning a new x value
 v.y = 0.75; // assigning a new y value
@@ -219,7 +219,7 @@ The following table lists special functions used to construct `vec3`s with commo
 
 Function | `vec3` Return Value
 -|-
-`vec3Zero()` | `{0.0, 0.0, 0.0}`
+`vec3Zero()` | `{0.0, 0.0, 0.0}` (equivalent to `vec3()` with no arguments)
 `vec3One()` | `{1.0, 1.0, 1.0}`
 `vec3Up()` | `{0.0, 1.0, 0.0}`
 `vec3Down()` | `{0.0, -1.0, 0.0}`
@@ -234,18 +234,18 @@ Both `vec2` and `vec3` support addition, subtraction, multiplication, and divisi
 
 Vector types cannot be mixed in vector arithmetic, only vectors of the same dimensions can be added, subtracted, etc.
 
-During a arithmetic operation, the individual members of the vector are operated on. For example, when adding two `vec2` values, the result will be `(vec2){a.x + b.x, a.y + b.y}`. The same pattern applies to all arithmetic operators.
+During a arithmetic operation, the individual members of the vector are operated on. For example, when adding two `vec2` values, the result will be `vec2(a.x + b.x, a.y + b.y)`. The same pattern applies to all arithmetic operators.
 
 ```C
-vec2 v2 = (vec2){1.1, 2.2} + (vec2){3.3, 4.4}; // v2 = (vec2){4.4, 6.6}
-vec3 v3 = (vec3){1.1, 2.2, 3.3} + (vec2){4.4, 5.5, 6.6}; // v3 = (vec3){5.5, 7.7, 9.9}
+vec2 v2 = vec2(1.1, 2.2) + vec2(3.3, 4.4); // v2 = vec2(4.4, 6.6)
+vec3 v3 = vec3(1.1, 2.2, 3.3) + vec3(4.4, 5.5, 6.6); // v3 = vec3(5.5, 7.7, 9.9)
 ```
 
 Vectors can also be multiplied and divided by `int` and `float` values. This will return a vector with each member having been multiplied/divided by the `int`/`float` value.
 
 ```C
-vec3 a = (vec3){1.1, 2.2, 3.3} * 2; // a = (vec3){2.2, 4.4, 6.6}
-vec2 b = (vec2){5.0, 10.0} / 2.5; // b = (vec2){2.0, 4.0}
+vec3 a = vec3(1.1, 2.2, 3.3) * 2; // a = vec3(2.2, 4.4, 6.6)
+vec2 b = vec2(5.0, 10.0) / 2.5; // b = vec2(2.0, 4.0)
 ```
 
 Vectors support all comparison operators, and can only be compared with their same type.
@@ -253,8 +253,8 @@ Vectors support all comparison operators, and can only be compared with their sa
 Comparing vectors compares each member pair, and the comparison is only true if all pairs satisfy the comparison.
 
 ```C
-vec2 a = (vec2){10.0, 20.0};
-vec2 b = (vec2){1.0, 2.0};
+vec2 a = vec2(10.0, 20.0);
+vec2 b = vec2(1.0, 2.0);
 
 int result = a < b; result = 1 (true), as a.x < b.x and a.y < b.y
 ```
@@ -421,7 +421,13 @@ To create a struct instance variable, use the struct name as the variable type.
 MyStruct instance;
 ```
 
-Struct instances are created using the pattern `( <struct name> ) { <member values...> }`
+Struct instances can be created using the pattern `<struct name> ( <member values...> )`
+
+```C
+Mystruct instance = Mystruct(1, 2.5, 3); // create a MyStruct instance with the value (a=1, b=2.5, c=3)
+```
+
+C-style struct initialzers are also allowed. (`( <struct name> ) { <member values...> }`)
 
 ```C
 Mystruct instance = (Mystruct){1, 2.5, 3}; // create a MyStruct instance with the value (a=1, b=2.5, c=3)
@@ -430,7 +436,7 @@ Mystruct instance = (Mystruct){1, 2.5, 3}; // create a MyStruct instance with th
 To access struct members, use the dot operator. (`.`)
 
 ```C
-Mystruct instance = (MyStruct){1, 2.5, 3};
+Mystruct instance = MyStruct(1, 2.5, 3);
 int x = instance.a; // x now contains 1
 instance.b = 10.1; // set the b member of instance to a new value
 ```
@@ -438,7 +444,7 @@ instance.b = 10.1; // set the b member of instance to a new value
 When accessing a struct using a pointer, the arrow operator (`->`) must be used instead of the dot operator.
 
 ```C
-Mystruct instance = (MyStruct){1, 2.5, 3};
+Mystruct instance = MyStruct(1, 2.5, 3);
 MyInstance* p = &instance; // p points to instance
 p -> a = 22; // access the a member of instance using the pointer p
 ```
@@ -898,9 +904,9 @@ Use the `triangle()` API function to create a `coltriangle`.
 
 ```C
 coltriangle tri = triangle(
-  (vec3){0.0, 1.0, 0.0},
-  (vec3){-1.0, -1.0, 0.0},
-  (vec3){1.0, -1.0, 0.0}
+  vec3(0.0, 1.0, 0.0),
+  vec3(-1.0, -1.0, 0.0),
+  vec3(1.0, -1.0, 0.0)
 );
 ```
 
