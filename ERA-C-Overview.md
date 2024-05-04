@@ -435,6 +435,13 @@ These use the pattern `( <struct name> ) { <member values...> }`
 Mystruct instance = (Mystruct){1, 2.5, 3}; // create a MyStruct instance with the value (a=1, b=2.5, c=3)
 ```
 
+If a struct initializer's member value list is left empty, all struct members will be initialized to zero.
+
+```C
+vec3 v1 = vec3(); // v1 = (0.0, 0.0)
+vec3 v2 = (vec3){}; // v2 = (0.0, 0.0)
+```
+
 To access struct members, use the dot operator. (`.`)
 
 ```C
