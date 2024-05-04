@@ -779,6 +779,11 @@ struct vertex {
 
 ## Collision Objects
 
+> [!WARNING]
+> The physics system is very experimental and subject to change.
+> 
+> Currently collision detection is only implemented for `colaabb` vs `colaabb`.
+
 ERA-3D has built-in API functions for 3D collision detection. These API functions accept pointers to collision object structs to know what objects to test.
 
 Each collision object struct contains a `type` integer member that must be set to the correct ID value in order for the collision functions to properly identify them.
@@ -793,7 +798,21 @@ ID | Collision Object Struct
 3 | `colcylinder`
 4 | `coltriangle`
 
+To check for collisions using these structs, use the `checkCollision()` API function.
+
+```C
+colaabb box1 = aabb(vec3Zero(), 1.0, 0.5, 1.0);
+colaabb box2 = aabb(vec3Zero(), 0.5, 1.0, 0.5);
+
+if (checkCollision(&box1, &box2)) {
+  // box1 and box2 are colliding!
+  // handle collision here...
+}
+```
+
 ### `colpoint`
+
+A `colpoint` represents a single point in 3D space.
 
 ```C
 struct colpoint {
@@ -802,7 +821,15 @@ struct colpoint {
 };
 ```
 
+Use the `point()` API function to create a `colpoint`.
+
+```C
+colpoint p = point(vec3Zero());
+```
+
 ### `colaabb`
+
+A `colaabb` represents an Axis Aligned Bounding Box, a 3D box that cannot be rotated.
 
 ```C
 struct colaabb {
@@ -814,7 +841,15 @@ struct colaabb {
 };
 ```
 
+Use the `aabb()` API function to create a `colaabb`.
+
+```C
+colaabb hitbox = aabb(vec3Zero(), 1.0, 2.0, 3.0);
+```
+
 ### `colsphere`
+
+A `colsphere` represents a 3D sphere.
 
 ```C
 struct colsphere {
@@ -824,7 +859,15 @@ struct colsphere {
 };
 ```
 
+Use the `sphere()` API function to create a `colsphere`.
+
+```C
+colsphere ball = sphere(vec3Zero(), 2.0);
+```
+
 ### `colcylinder`
+
+A `colcylinder` represents a 3D cylinder.
 
 ```C
 struct colcylinder {
@@ -835,15 +878,33 @@ struct colcylinder {
 };
 ```
 
-### `coltriangle`
+Use the `cylinder()` API function to create a `colcylinder`.
 
 ```C
-struct colsphere {
+colcylinder c = cylinder(vec3Zero(), 2.0, 1.0);
+```
+
+### `coltriangle`
+
+A `coltriangle` represents a 3D triangle.
+
+```C
+struct coltriangle {
   int type;
   vec3 point1;
   vec3 point2;
   vec3 point3;
 };
+```
+
+Use the `triangle()` API function to create a `coltriangle`.
+
+```C
+coltriangle tri = triangle(
+  (vec3){0.0, 1.0, 0.0},
+  (vec3){-1.0, -1.0, 0.0},
+  (vec3){1.0, -1.0, 0.0}
+);
 ```
 
 # Differences From C
