@@ -427,7 +427,9 @@ Struct instances can be created using the pattern `<struct name> ( <member value
 Mystruct instance = Mystruct(1, 2.5, 3); // create a MyStruct instance with the value (a=1, b=2.5, c=3)
 ```
 
-C-style struct initializers are also allowed. (`( <struct name> ) { <member values...> }`)
+C-style struct initializers are also allowed.
+
+These use the pattern `( <struct name> ) { <member values...> }`
 
 ```C
 Mystruct instance = (Mystruct){1, 2.5, 3}; // create a MyStruct instance with the value (a=1, b=2.5, c=3)
