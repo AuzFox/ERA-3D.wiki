@@ -32,12 +32,13 @@
     - [`init`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#init)
     - [`update`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#update)
     - [`draw`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#draw)
-- [Built-in Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#)
+- [Built-in Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#built-in-structs)
   - [`matrix`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#matrix)
   - [`vertex`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vertex)
   - [Collision Objects](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#collision-objects)
-    - [`colsphere`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colsphere)
+    - [`colpoint`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colpoint)
     - [`colaabb`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colaabb)
+    - [`colsphere`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colsphere)
     - [`colcylinder`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colcylinder)
     - [`coltriangle`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#coltriangle)
 - [Differences From C](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#differences-from-c)
@@ -732,35 +733,106 @@ void draw() {
 
 # Built-in Structs
 
-TODO
+ERA-C has multiple built-in struct types for representing various objects. Unlike the vector and `string` types, which behave like structs in certain situations, these built-in structs do not have any custom functionality built into the compiler.
 
 ## `matrix`
 
-TODO
+The `matrix` struct is a 4x4 matrix used for storing transformations like translation, rotation, and scale.
+
+TODO: explain member ordering
+
+```C
+struct matrix {
+  float m0; float m4; float m8; float m12;
+  float m1; float m5; float m9; float m13;
+  float m2; float m6; float m10; float m14;
+  float m3; float m7; float m11; float m15;
+};
+```
 
 ## `vertex`
 
-TODO
+The `vertex` struct contains 3D vertex data according to the order that vertex data is stored in OBJMEM and OBJBANKs.
+
+Thus, OBJMEM and OBJBANKs can be treated as arrays of `vertex` structs.
+
+```C
+struct vertex {
+  vec3 position;
+  vec3 normal;
+  vec2 uv;
+  int color;
+};
+```
 
 ## Collision Objects
 
-TODO
+ERA-3D has built-in API functions for 3D collision detection. These API functions accept pointers to collision object structs to know what objects to test.
 
-### `colsphere`
+Each collision object struct contains a `type` integer member that must be set to the correct ID value in order for the collision functions to properly identify them.
 
-TODO
+The following table lists all collision object IDs:
+
+ID | Collision Object Struct
+-|-
+0 | `colpoint`
+1 | `colaabb`
+2 | `colsphere`
+3 | `colcylinder`
+4 | `coltriangle`
+
+### `colpoint`
+
+```C
+struct colpoint {
+  int type;
+  vec3 position;
+};
+```
 
 ### `colaabb`
 
-TODO
+```C
+struct colaabb {
+  int type;
+  vec3 position;
+  float width;
+  float height;
+  float depth;
+};
+```
+
+### `colsphere`
+
+```C
+struct colsphere {
+  int type;
+  vec3 position;
+  float radius;
+};
+```
 
 ### `colcylinder`
 
-TODO
+```C
+struct colcylinder {
+  int type;
+  vec3 position;
+  float height;
+  float radius;
+};
+```
 
 ### `coltriangle`
 
-TODO
+```C
+struct colsphere {
+  int type;
+  vec3 point1;
+  vec3 point2;
+  vec3 point3;
+};
+```
 
 # Differences From C
 
