@@ -29,9 +29,13 @@
     - [`init`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#init)
     - [`update`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#update)
     - [`draw`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#draw)
+- [Built-in Constants](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#built-in-constants)
 - [Built-in Structs](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#built-in-structs)
   - [`matrix`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#matrix)
   - [`vertex`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#vertex)
+  - [`cam2d`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#cam2d)
+  - [`cam3d`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#cam3d)
+  - [`light`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#light)
   - [Collision Objects](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#collision-objects)
     - [`colpoint`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colpoint)
     - [`colaabb`](https://github.com/AuzFox/ERA-3D/wiki/ERA-C-Overview#colaabb)
@@ -755,6 +759,99 @@ void draw() {
 }
 ```
 
+# Built-in Constants
+
+The ERA-C compiler has several built-in constants for use with various functions. The following table lists their names and values:
+
+Name | Value
+-|-
+true | `1`
+false | `0`
+null | `0xFFFFFFFF`
+SCREEN_WIDTH | `480`
+SCREEN_HEIGHT | `360`
+FONT_WIDTH | `6`
+FONT_HEIGHT | `9`
+MESH_LINES | `0`
+MESH_TRIANGLES | `1`
+MESH_QUADS | `2`
+MAT_PROJECTION | `0`
+MAT_MODELVIEW | `1`
+CLEAR_NONE | `0`
+CLEAR_COLOR | `0b100`
+CLEAR_DEPTH | `0b010`
+CLEAR_STENCIL | `0b001`
+CLEAR_ALL | `0b111`
+COLOR_NONE | `0`
+COLOR_R | `0b1000`
+COLOR_G | `0b0100`
+COLOR_B | `0b0010`
+COLOR_A | `0b0001`
+COLOR_ALL | `0b1111`
+TEXTURE_WRAP | `0`
+TEXTURE_CLAMP | `1`
+TEXTURE_NONE | `2`
+CULL_BACK | `0`
+CULL_FRONT | `1`
+CULL_NONE | `2`
+CAM_PERSPECTIVE | `0`
+CAM_ORTHOGRAPHIC | `1`
+LIGHT_POINT | `0`
+LIGHT_DIRECTIONAL | `1`
+FACE_FRONT | `0`
+FACE_BACK | `1`
+FACE_BOTH | `2`
+FUNC_LESS | `0`
+FUNC_LEQUAL | `1`
+FUNC_GREATER | `2`
+FUNC_GEQUAL | `3`
+FUNC_EQUAL | `4`
+FUNC_NOTEQUAL | `5`
+FUNC_ALWAYS | `6`
+FUNC_NEVER | `7`
+BLEND_ZERO | `0`
+BLEND_ONE | `1`
+BLEND_SRC_RGB | `2`
+BLEND_ONE_MINUS_SRC_RGB | `3`
+BLEND_DST_RGB | `4`
+BLEND_ONE_MINUS_DST_RGB | `5`
+BLEND_SRC_ALPHA | `6`
+BLEND_ONE_MINUS_SRC_ALPHA | `7`
+BLEND_DST_ALPHA | `8`
+BLEND_ONE_MINUS_DST_ALPHA | `9`
+BLEND_CONSTANT_RGB | `10`
+BLEND_ONE_MINUS_CONSTANT_RGB | `11`
+BLEND_CONSTANT_ALPHA | `12`
+BLEND_ONE_MINUS_CONSTANT_ALPHA | `13`
+BLEND_SRC_ALPHA_SATURATE | `14`
+EQ_ADD | `0`
+EQ_SUB | `1`
+EQ_SUB_REV | `2`
+EQ_MIN | `3`
+EQ_MAX | `4`
+STENCIL_KEEP | `0`
+STENCIL_REPLACE | `1`
+STENCIL_INC | `2`
+STENCIL_INC_WRAP | `3`
+STENCIL_DEC | `4`
+STENCIL_DEC_WRAP | `5`
+STENCIL_ZERO | `6`
+STENCIL_INVERT | `7`
+BTN_UP | `0`
+BTN_DOWN | `1`
+BTN_LEFT | `2`
+BTN_RIGHT | `3`
+BTN_TRIANGLE | `4`
+BTN_CROSS | `5`
+BTN_SQUARE | `6`
+BTN_CIRCLE | `7`
+BTN_L1 | `8`
+BTN_L2 | `9`
+BTN_R1 | `10`
+BTN_R2 | `11`
+BTN_SELECT | `12`
+BTN_START | `13`
+
 # Built-in Structs
 
 ERA-C has multiple built-in struct types for representing various objects. Unlike the vector and `string` types, which behave like structs in certain situations, these built-in structs do not have any custom functionality built into the compiler.
@@ -789,6 +886,90 @@ struct vertex {
 };
 ```
 
+## `cam2d`
+
+In SYSMEM, there are 4 memory-mapped 2D cameras that can be used for configuring the view.
+
+To get a pointer to a 2D camera, use the `getCam2D()` function.
+
+```C
+cam2d* cam = getCam2D(0); // get a pointer to 2D camera 0
+```
+
+To configure the view to a built-in 2D camera, use the `camera2D()` function.
+
+```C
+camera2D(0); // use 2D camera 0
+```
+
+> [!NOTE]
+> When `camera2D()` is called, depth testing is automatically disabled.
+
+The `cam2d` struct has the following definition:
+
+```C
+struct cam2d {
+  vec2 offset;
+  vec2 target;
+  float rotation;
+  float zoom;
+};
+```
+
+## `cam3d`
+
+In SYSMEM, there are 4 memory-mapped 3D cameras that can be used for configuring the view.
+
+To get a pointer to a 3D camera, use the `getCam3D()` function.
+
+```C
+cam3d* cam = getCam3D(0); // get a pointer to 3D camera 0
+```
+
+To configure the view to a built-in 3D camera, use the `camera3D()` function.
+
+```C
+camera3D(0); // use 3D camera 0
+```
+
+> [!NOTE]
+> When `camera3D()` is called, depth testing is automatically enabled.
+
+The `cam3d` struct has the following definition:
+
+```C
+struct cam3d {
+  vec3 position;
+  vec3 target;
+  vec3 up;
+  float fov;
+  int projection;
+};
+```
+
+## `light`
+
+In SYSMEM, there are 8 memory-mapped lights that are used when lighting is enabled.
+
+To get a pointer to a light, use the `getLight()` function.
+
+```C
+light* light0 = getLight(0); // get a pointer to light 0
+```
+
+The `light` struct has the following definition:
+
+```C
+struct light {
+  int enabled;
+  int type;
+  float radius;
+  int color;
+  vec3 position;
+  vec3 direction;
+};
+```
+
 ## Collision Objects
 
 > [!WARNING]
@@ -804,11 +985,11 @@ The following table lists all collision object IDs:
 
 ID | Collision Object Struct
 -|-
-0 | `colpoint`
-1 | `colaabb`
-2 | `colsphere`
-3 | `colcylinder`
-4 | `coltriangle`
+`0` | `colpoint`
+`1` | `colaabb`
+`2` | `colsphere`
+`3` | `colcylinder`
+`4` | `coltriangle`
 
 To check for collisions using these structs, use the `checkCollision()` API function.
 
