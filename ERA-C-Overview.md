@@ -994,8 +994,8 @@ ID | Collision Object Struct
 To check for collisions using these structs, use the `checkCollision()` API function.
 
 ```C
-colaabb box1 = aabb(1, vec3(), 1.0, 0.5, 1.0);
-colaabb box2 = aabb(1, vec3(), 0.5, 1.0, 0.5);
+colaabb box1 = colaabb(1, vec3(), 1.0, 0.5, 1.0);
+colaabb box2 = colaabb(1, vec3(), 0.5, 1.0, 0.5);
 
 if (checkCollision(&box1, &box2)) {
   // box1 and box2 are colliding!
